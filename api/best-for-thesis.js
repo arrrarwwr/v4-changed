@@ -1,0 +1,18 @@
+const {runScan} = require("./_shared");
+module.exports = async (req,res) => {
+  try {
+    const b = req.body || {};
+    res.status(200).json(await runScan({
+      tickers:b.tickers,
+      optionType:b.optionType || "call",
+      targetMovePct:b.targetMovePct,
+      maxPremium:b.maxRiskDollars ? b.maxRiskDollars/100 : null,
+      maxDays:b.expirationDaysMax || 14,
+      minOpenInterest:100,
+      minVolume:20,
+      maxSpreadPct:20,
+      strikeLimit:b.strikeLimit || 20,
+      limit:25
+    }));
+  } catch(e){ res.status(500).json({error:e.message || String(e)}); }
+};

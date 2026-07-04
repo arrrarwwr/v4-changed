@@ -1,0 +1,4 @@
+const {hasToken} = require("./_shared");
+module.exports = (req,res) => {
+  res.status(200).json({ok:true, realData:hasToken(), provider:"MarketData"});
+};
